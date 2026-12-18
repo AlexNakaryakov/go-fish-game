@@ -185,7 +185,7 @@ function failQuestion(state: GameState, reason: 'no' | 'zero' | 'no-cards'): Gam
   if (next.deck.length > 0) {
     const [card, ...rest] = next.deck;
     // Провальный вопрос — ошибочное предположение: запоминаем, кто его
-    // сделал, чтобы озвучка «берите карту» прозвучала ответом на него.
+    // сделал (счётчик guessDraws; озвучка добора удалена).
     next = {
       ...next,
       deck: rest,

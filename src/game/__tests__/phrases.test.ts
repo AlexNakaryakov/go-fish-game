@@ -32,13 +32,27 @@ describe('каталог фраз go_fish_full', () => {
 
   it('события озвучивает говорящий по смыслу события', () => {
     // Забор/сундучок/победа игрока — его реплики; забор и сундучок врага — его.
-    // Игрок ошибся предположением и берёт карту — подзатывает враг; ошибся
-    // враг — комментирует игрок.
-    for (const event of ['yourCapture', 'yourChest', 'win', 'draw', 'opponentDrawCard'] as const) {
+    for (const event of ['yourCapture', 'yourChest', 'win', 'draw'] as const) {
       expect(PHRASES[event].every((p) => p.speaker === 'my'), event).toBe(true);
     }
-    for (const event of ['opponentCapture', 'opponentChest', 'lose', 'yourTurn', 'yourDrawCard'] as const) {
+    for (const event of ['opponentChest', 'lose', 'yourTurn'] as const) {
       expect(PHRASES[event].every((p) => p.speaker === 'enemy'), event).toBe(true);
+    }
+  });
+
+  it('реплики про взять карту удалены: соответствующих событий нет в каталоге', () => {
+    // Реплики «берите карту…» не бьются с персонажами — события озвучки
+    // добора и забора соперника удалены из каталога.
+    const events = Object.keys(PHRASES);
+    expect(events).not.toContain('opponentCapture');
+    expect(events).not.toContain('yourDrawCard');
+    expect(events).not.toContain('opponentDrawCard');
+    for (const phrases of Object.values(PHRASES)) {
+      for (const phrase of phrases) {
+        expect(phrase.text.toLowerCase()).not.toMatch(
+          /(берите|взять|взят)\s+карту|карту\b.*колод/i,
+        );
+      }
     }
   });
 

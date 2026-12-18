@@ -43,13 +43,15 @@ describe('detectVoiceEvent', () => {
     expect(detectVoiceEvent(prev, playerCaptured)).toBe('yourCapture');
   });
 
-  it('забор без сундучка: opponentCapture, если карты ушли от человека', () => {
+  it('забор без сундучка: карты ушли от человека — тишина (реплики удалены)', () => {
     const prev = makeState({ hands: [[card('spades', '7')], [card('hearts', '7')]], deck: [] });
     const aiCaptured: GameState = {
       ...prev,
       lastCapture: { from: 0, rank: '7', cardIds: ['spades-7'] },
     };
-    expect(detectVoiceEvent(prev, aiCaptured)).toBe('opponentCapture');
+    // Реплики «Берите карту…» не бьются с персонажами и удалены: забор
+    // соперника озвучки не имеет.
+    expect(detectVoiceEvent(prev, aiCaptured)).toBeNull();
   });
 
   it('без изменений состояние — тишина (null)', () => {
@@ -78,22 +80,19 @@ describe('detectExtraEvent', () => {
     expect(detectExtraEvent(prev, next)).toEqual({ event: 'question', rank: '9', asker: 0 });
   });
 
-  it('ошибочное предположение игрока с добором — событие drawCard (drawer 0)', () => {
-    // Провальный вопрос: карта ушла из колоды, guessDraws вырос; ошибся игрок.
+  it('ошибочное предположение с добором — тишина (реплики про добор удалены)', () => {
+    // Провальный вопрос: карта ушла из колоды, guessDraws вырос — но реплики
+    // «берите карту» не бьются с персонажами и удалены, событие не озвучивается.
     const prev = makeState({ hands: [[card('spades', '7')], []], deck: [card('hearts', '6')] });
-    const next = { ...prev, deck: [], guessDraws: [0] };
-    expect(detectExtraEvent(prev, next)).toEqual({ event: 'drawCard', drawer: 0 });
-  });
-
-  it('ошибочное предположение врага — событие drawCard (drawer 1)', () => {
-    const prev = makeState({ hands: [[card('spades', '7')], []], deck: [card('hearts', '6')] });
-    const next = { ...prev, deck: [], guessDraws: [1] };
-    expect(detectExtraEvent(prev, next)).toEqual({ event: 'drawCard', drawer: 1 });
+    const playerDraw: GameState = { ...prev, deck: [], guessDraws: [0] };
+    const aiDraw: GameState = { ...prev, deck: [], guessDraws: [1] };
+    expect(detectExtraEvent(prev, playerDraw)).toBeNull();
+    expect(detectExtraEvent(prev, aiDraw)).toBeNull();
   });
 
   it('автодобор при пустой руке (без предположения) — тишина', () => {
     // Колода уменьшилась, но guessDraws не вырос: добор не ответ на
-    // ошибочное предположение, реплика «берите карту» не звучит.
+    // ошибочное предположение.
     const prev = makeState({ hands: [[], [card('hearts', '6')]], deck: [card('spades', '7')] });
     const next = {
       ...prev,
