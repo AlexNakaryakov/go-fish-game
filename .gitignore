@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.npm-cache
+*.local
+.DS_Store
+
+# Исходные видео (слишком большие для GitHub)
+SPYFOXDC.*
+SPYFoxDC.*
+
+# Кэши транскрипции (модели и вендорные библиотеки, перегенерируемые)
+rutube_transcribe/hf/
+rutube_transcribe/pylibs/

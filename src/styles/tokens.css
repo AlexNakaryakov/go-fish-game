@@ -1,0 +1,26 @@
+/* Дизайн-токены: цвета, тени, радиусы, тайминги. Тёмная тема по умолчанию. */
+:root {
+  --bg: #0f1317;
+  --bg-panel: #171d24;
+  --bg-card: #f7f3e8;
+
+  --fg: #e8eaed;
+  --fg-muted: #9aa4af;
+
+  --accent: #e0b458;
+  --accent-soft: rgba(224, 180, 88, 0.25);
+
+  --suit-red: #d64550;
+  --suit-black: #23272e;
+
+  --card-back: #24466e;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  --radius-card: 10px;
+  --radius-panel: 14px;
+
+  --timing-fast: 160ms;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}

@@ -1,0 +1,98 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Субтитр озвучки игры (ключевые события партии). */
+.radioCaption {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: min(92vw, 620px);
+  padding: 0.5rem 0.9rem;
+  background: rgba(8, 12, 18, 0.94);
+  border: 1px solid rgba(224, 180, 88, 0.55);
+  border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+  animation: radioIn 0.22s ease;
+}
+
+.radioTag {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  padding-right: 0.55rem;
+}
+
+.radioText {
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+@keyframes radioIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radioCaption {
+    animation: none;
+  }
+}
+
+/* 3D-стол во весь экран: сцена занимает весь вьюпорт, управление — HUD сверху. */
+.fullscreen3d {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #0a1420;
+  overflow: hidden;
+}
+
+.table3dCanvas {
+  position: absolute;
+  inset: 0;
+}
+
+.table3dCanvas canvas {
+  display: block;
+  outline: none;
+}
+
+/* Верхний HUD: кнопки управления, настройки озвучки и индикатор хода. */
+.hud3dTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  pointer-events: none;
+}
+
+.hud3dTop > * {
+  pointer-events: auto;
+}
+
+.hudButton {
+  font-size: 0.85rem;
+}
