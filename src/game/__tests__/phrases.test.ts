@@ -22,7 +22,9 @@ describe('каталог фраз go_fish_full', () => {
       for (const phrase of phrases) {
         expect(phrase.id).toMatch(/^\d{5}$/);
         expect(['my', 'enemy']).toContain(phrase.speaker);
-        expect(phrase.audio).toBe(`/voice/${phrase.speaker}/talk_${phrase.id}.wav`);
+        expect(phrase.audio).toBe(
+          `${import.meta.env.BASE_URL}voice/${phrase.speaker}/talk_${phrase.id}.wav`,
+        );
         expect(phrase.text.length).toBeGreaterThan(0);
       }
     }
@@ -59,7 +61,8 @@ describe('каталог фраз go_fish_full', () => {
     }
     const referenced = new Set<string>();
     const collect = (phrase: Phrase): void => {
-      referenced.add(phrase.audio.replace('/voice/', ''));
+      // Отбрасываем базовый путь сборки, оставляем «<speaker>/talk_*.wav».
+      referenced.add(phrase.audio.replace(/^.*\/voice\//, ''));
     };
     for (const phrases of Object.values(PHRASES)) phrases.forEach(collect);
     for (const rank of RANKS) {

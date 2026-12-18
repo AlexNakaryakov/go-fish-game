@@ -25,9 +25,17 @@ export interface Phrase {
   readonly audio: string;
 }
 
+/**
+ * Базовый путь сборки (Vite подставляет base из vite.config.ts): в dev это
+ * «/», на GitHub Pages — «/go-fish-game/». Всегда заканчивается на «/».
+ */
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
 /** Путь к аудиофрагменту по идентификатору расшифровки и говорящему. */
 function clip(speaker: Speaker, id: string): string {
-  return `/voice/${speaker}/talk_${id}.wav`;
+  return `${BASE_URL}voice/${speaker}/talk_${id}.wav`;
 }
 
 function phrase(speaker: Speaker, id: string, text: string): Phrase {
